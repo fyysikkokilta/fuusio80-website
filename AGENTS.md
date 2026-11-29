@@ -19,7 +19,9 @@ pnpm generate:payload # Run all three generate commands at once
 pnpm migrate          # Run pending migrations
 ```
 
-After changing Payload collections/globals/blocks, run `pnpm generate:payload` — CI checks that these are in sync.
+After changing Payload collections/globals/blocks, run `pnpm generate:payload` — CI checks that these are in sync. Run it with the Google OAuth keys set or as `IS_CI=true pnpm generate:payload`: without them the OAuth plugin is off and the login fields of the users drop out of `payload-types.ts`. The dev server regenerates the types the same way, so revert such a change instead of committing it.
+
+`pnpm seed` fills an empty database. It runs in production mode and hangs at a migration prompt on a database that the dev server created (the Docker setup); there use `docker exec -e NODE_ENV=development fuusio80-website-app-1 pnpm exec payload run src/seed.ts`.
 
 ## Tech Stack
 
@@ -49,6 +51,9 @@ src/
   components/
   i18n/                   # Routing, navigation, request config, translations (fi.ts, en.ts)
   hooks/                  # Payload hooks (revalidation etc.)
+  lib/                    # Data fetching (getPage, getEvents, ...) and shared logic
+  seed.ts                 # Seed script: pages, globals
+  seed/                   # Seed helpers (Lexical nodes, events, generated files) and assets/
   access/                 # Access control helpers
   utils/
   env.ts                  # Environment validation (t3-oss/env-nextjs)
@@ -59,11 +64,11 @@ src/
 
 ### Formatting & Linting
 
-- Prettier: single quotes, no semicolons, no trailing commas, 100 char width, LF line endings
-- ESLint with `eslint-plugin-simple-import-sort` — import/export order is enforced as errors
+- oxfmt (`.oxfmtrc.json`): single quotes, no semicolons, no trailing commas, 100 char width, LF line endings. It also sorts Tailwind classes, so run `pnpm format` after editing class names.
+- oxlint (`.oxlintrc.json`)
 - Pre-commit hook runs lint-staged (oxlint + oxfmt + tsc)
 
-### Restricted Imports (ESLint errors)
+### Restricted Imports (oxlint errors)
 
 **Never import directly from `next/link` or navigation functions from `next/navigation`.** Enforced by oxlint `no-restricted-imports`.
 
@@ -105,7 +110,9 @@ Blocks are Payload CMS content blocks used inside the Lexical rich text editor. 
 
 Blocks are registered in the Lexical editor config and rendered via JSX converters in `src/components/RichText/index.tsx`.
 
-Existing blocks: Card, Collapsible, Events (reads Ilmomasiina, see `src/lib/events.ts` and `src/lib/getEvents.ts`; layouts: list, tabs, calendar), PDFViewer, SectionCards, Team, TwoColumns.
+Existing blocks: Card, Collapsible, Events (events are added by hand in the block; linked ones read date, location, price and signup state from Ilmomasiina, see `src/lib/events.ts` and `src/lib/getEvents.ts`; layouts: list, tabs, calendar), LinkButtons (green oval, or an own uploaded graphic per button), PDFViewer, RotatablePlane, SectionCards, Team, TwoColumns.
+
+When adding a block or a block field, use it in the seed (`src/seed.ts`) too: the seeded site is the visual test of the theme and uses every block at least once.
 
 ## i18n
 
@@ -134,7 +141,21 @@ Draft mode uses an API-based flow:
 
 ## Theme
 
-Custom colors are defined as `fk-*` tokens in `globals.css` `@theme` (e.g., `fk-yellow`, `fk-orange`, `fk-blue`, etc.). Fonts: **Lora** (headings, weight 700) and **Source Sans 3** (body, weights 400/700).
+The site follows the Fuusio 80 design rules. Use only the `fuusio-*` color tokens from `globals.css` `@theme` in the public site:
+
+| Token              | Hex       | Use                                               |
+| ------------------ | --------- | ------------------------------------------------- |
+| `fuusio-darkblue`  | `#00274f` | Page background, panels (`bg-fuusio-darkblue/70`) |
+| `fuusio-gold`      | `#d8b435` | Headings, lines and borders, highlights           |
+| `fuusio-beige`     | `#ddd3a3` | Body text, button text                            |
+| `fuusio-green`     | `#7c9767` | Buttons                                           |
+| `fuusio-lightblue` | `#60878a` | Links, hover and active states                    |
+
+- Panels and cards: `border-fuusio-gold/50 bg-fuusio-darkblue/70 rounded-2xl border` (see `EventCard.tsx`).
+- Headings outside rich text: `font-display text-glow`. Buttons of the Link Buttons block: the `btn` utility.
+- The `fk-*` tokens come from fk-web and remain only for the color pickers of the admin panel (`ColorPicker.tsx`, `utils/textState.ts`). Do not use them in components.
+
+Fonts (`src/app/fonts.ts`): **Glass Antiqua** for headings (one weight only, 400, so never bold) and **Fraunces** for body text at ExtraLight 200 (`font-extralight` on `<html>`; the variable font is loaded, so `font-bold` works).
 
 <!-- BEGIN:nextjs-agent-rules -->
 
