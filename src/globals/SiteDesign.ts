@@ -40,7 +40,7 @@ export const SiteDesign: GlobalConfig = {
       relationTo: 'media',
       admin: {
         description:
-          'Graphic along the very left edge of the page, mirrored on the right edge. It tiles downwards over the background, behind the center column, and scrolls at half the speed of the page. It must tile seamlessly top to bottom. It only uses the free space beside the center column: it is drawn at its own pixel size, scaled down to fit that space if it is wider, and not shown on screens narrower than 1655px, the width from which the floating logo of the header is shown.'
+          'Graphic along the very left edge of the page, mirrored on the right edge. It tiles downwards over the background, behind the center column, and scrolls at half the speed of the page. It must tile seamlessly top to bottom. It is drawn at its own pixel size in the free space beside the center column, scaled down to fit that space if it is wider. On screens without free space, such as phones, it is shown as a narrower strip whose inner part lies under the page content.'
       }
     }
   ],

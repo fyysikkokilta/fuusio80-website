@@ -12,13 +12,16 @@ interface SideGraphicProps {
 // How fast the graphic scrolls compared to the page. 0.5 is half the speed.
 const SCROLL_SPEED = 0.5
 
-// The width of the center column (max-w-7xl). The graphic only uses the free space beside it.
+// The width of the center column (max-w-7xl). The graphic uses the free space beside it.
 const COLUMN_WIDTH = '80rem'
+// The narrowest a side gets: on screens with less free space than this, such as phones, the
+// graphic keeps this width and its inner part lies under the page content.
+const MIN_WIDTH = 'clamp(6rem, 24vw, 14rem)'
 // Each side is as wide as the free space beside the center column, but never wider than the image
-// itself. The image is scaled down to that width, keeping its proportions. On screens as narrow as
-// the column there is no room for it.
+// itself and never narrower than MIN_WIDTH. The image is scaled to that width, keeping its
+// proportions.
 const sideWidth = (imageWidth: number) =>
-  `min(${imageWidth}px, max(0px, calc((100% - ${COLUMN_WIDTH}) / 2)))`
+  `min(${imageWidth}px, max(${MIN_WIDTH}, calc((100% - ${COLUMN_WIDTH}) / 2)))`
 
 // A graphic tiled downwards along the very left edge of the page, and mirrored on the right edge.
 // It sits above the page background and below the center column. While scrolling it moves at half
@@ -87,9 +90,10 @@ export const SideGraphic = ({ url, width, height }: SideGraphicProps) => {
   )
 
   return (
-    // Shown from the same width as the floating logo of the header (WIDE_QUERY in Navigation/index.tsx)
+    // Faint on screens where much of it lies under the page content, so the content stays easy to
+    // read. From 1500px on most of it is beside the content, and it is shown in full.
     <div
-      className="pointer-events-none absolute inset-0 hidden overflow-hidden min-[1655px]:block"
+      className="pointer-events-none absolute inset-0 overflow-hidden opacity-35 min-[1500px]:opacity-100"
       aria-hidden="true"
     >
       {side('left-0', false, 0)}
