@@ -1,10 +1,20 @@
-import type { CollectionConfig } from 'payload'
+import type { CollectionAfterReadHook, CollectionConfig } from 'payload'
 import { getPlaiceholder } from 'plaiceholder'
 
 import { revalidateCollection } from '@/hooks/revalidateCollection'
 import { revalidateDeletedCollection } from '@/hooks/revalidateDeletedCollection'
+import { versionedUrl } from '@/lib/mediaUrl'
+import type { Media as MediaDoc } from '@/payload-types'
 
 import { signedIn } from '../access/signed-in'
+
+// A cropped or replaced file keeps its name. The version in the URL makes browsers and the CDN
+// fetch it again instead of showing their cached copy of the old file.
+const versionUrls: CollectionAfterReadHook<MediaDoc> = ({ doc }) => ({
+  ...doc,
+  ...(doc.url && { url: versionedUrl(doc.url, doc.updatedAt) }),
+  ...(doc.thumbnailURL && { thumbnailURL: versionedUrl(doc.thumbnailURL, doc.updatedAt) })
+})
 
 export const Media: CollectionConfig = {
   slug: 'media',
@@ -15,7 +25,8 @@ export const Media: CollectionConfig = {
     height: true,
     filename: true,
     prefix: true,
-    blurDataUrl: true
+    blurDataUrl: true,
+    updatedAt: true // The version of the file URL, see versionUrls
   },
   access: {
     read: () => true,
@@ -56,8 +67,9 @@ export const Media: CollectionConfig = {
     staticDir: 'public/media',
     mimeTypes: ['image/*'],
     // The file route sends no cache headers by itself, so browsers would download shared images
-    // such as page backgrounds again on every page. Replacing a file keeps its URL, so the
-    // cache is kept short: a replaced image shows up for everyone within a day.
+    // such as page backgrounds again on every page. URLs from the API carry a version (see
+    // versionUrls), so a replaced image shows up at once. The cache is still kept short for
+    // links without a version: there a replaced image shows up within a day.
     modifyResponseHeaders: ({ headers }) => {
       headers.set('Cache-Control', 'public, max-age=86400, stale-while-revalidate=604800')
       return headers
@@ -82,6 +94,7 @@ export const Media: CollectionConfig = {
         return data
       }
     ],
+    afterRead: [versionUrls],
     afterChange: [revalidateCollection('media')],
     afterDelete: [revalidateDeletedCollection('media')]
   }

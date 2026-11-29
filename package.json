@@ -21,7 +21,7 @@
     "start": "next start",
     "preinstall": "npx only-allow pnpm",
     "prepare": "simple-git-hooks",
-    "test": "node --test src/lib/events.test.ts",
+    "test": "node --test src/lib/events.test.ts src/lib/mediaUrl.test.ts",
     "seed": "NODE_ENV=production payload run src/seed.ts"
   },
   "dependencies": {
