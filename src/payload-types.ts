@@ -238,7 +238,11 @@ export interface LinkButtonsBlock {
      */
     url: string;
     /**
-     * Optional own graphic for this button, e.g. a hand-drawn PNG with a transparent background. It replaces the green oval and is stretched to the size of the button, with the label on top.
+     * Color of the button. The text and the border get colors that suit it. Green when left empty.
+     */
+    color?: ('green' | 'darkblue' | 'gold' | 'beige' | 'lightblue') | null;
+    /**
+     * Optional own graphic for this button, e.g. a hand-drawn PNG with a transparent background. It replaces the colored oval and is stretched to the size of the button, with the label on top.
      */
     image?: (number | null) | Media;
     /**

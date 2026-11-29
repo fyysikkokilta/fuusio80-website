@@ -18,8 +18,8 @@ interface ImageSpec {
   background: string
   shape: string
   alt: string
-  /** A pill on a transparent background, like a hand-drawn button, instead of the circles */
-  pill?: boolean
+  /** A button graphic on a transparent background instead of the circles, see drawButton */
+  button?: 'plaque' | 'emblem'
 }
 
 // Logos are at least 2.2 times their box on the site, see lib/partnerLogo.ts
@@ -114,7 +114,7 @@ const IMAGES = {
     background: ORANGE,
     shape: YELLOW,
     alt: 'Placeholder button graphic',
-    pill: true
+    button: 'plaque'
   },
   buttonB: {
     width: 640,
@@ -122,7 +122,7 @@ const IMAGES = {
     background: BLUE,
     shape: LIGHT_YELLOW,
     alt: 'Placeholder button graphic',
-    pill: true
+    button: 'emblem'
   }
 } satisfies Record<string, ImageSpec>
 
@@ -139,20 +139,46 @@ export interface SeedFiles {
 }
 
 // A circle and a ring on a flat background. No text: the image may be drawn without any fonts.
-const drawPill = ({ width, height, background, shape }: ImageSpec) => {
-  const border = height / 16
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">
-    <rect x="${border}" y="${border}" width="${width - border * 2}" height="${height - border * 2}" rx="${height / 2 - border}" fill="${background}" stroke="${shape}" stroke-width="${border}"/>
-  </svg>`
-  return sharp(Buffer.from(svg)).png().toBuffer()
-}
-
 const drawImage = ({ width, height, background, shape }: ImageSpec) => {
   const radius = Math.min(width, height) / 4
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">
     <rect width="100%" height="100%" fill="${background}"/>
     <circle cx="${width / 2}" cy="${height / 2}" r="${radius}" fill="${shape}"/>
     <circle cx="${width / 2}" cy="${height / 2}" r="${radius * 1.5}" fill="none" stroke="${shape}" stroke-width="${radius / 8}"/>
+  </svg>`
+  return sharp(Buffer.from(svg)).png().toBuffer()
+}
+
+// A plaque with scooped corners, a thin inner line and a diamond at each end, on a transparent
+// background like a hand-drawn button. With an emblem a star is drawn in the middle, for a button
+// that is shown without its label.
+const drawButton = ({ width, height, background, shape, button }: ImageSpec) => {
+  const edge = height / 20
+  const scoop = height / 4
+  const midY = height / 2
+  // The outline of the plaque, drawn this far inside the image
+  const plaque = (inset: number) => {
+    const [left, top, right, bottom] = [inset, inset, width - inset, height - inset]
+    const corner = `A ${scoop} ${scoop} 0 0 0`
+    return `M ${left + scoop} ${top} H ${right - scoop} ${corner} ${right} ${top + scoop} V ${bottom - scoop} ${corner} ${right - scoop} ${bottom} H ${left + scoop} ${corner} ${left} ${bottom - scoop} V ${top + scoop} ${corner} ${left + scoop} ${top} Z`
+  }
+  const diamond = (x: number, size: number) =>
+    `<path d="M ${x - size} ${midY} L ${x} ${midY - size} L ${x + size} ${midY} L ${x} ${midY + size} Z" fill="${shape}"/>`
+  const ends = [scoop * 2, width - scoop * 2]
+  // An eight-pointed star: sixteen points around the middle, every other one close to it
+  const star = Array.from({ length: 16 }, (_, index) => {
+    const radius = index % 2 === 0 ? height / 3.2 : height / 8
+    const angle = (index * Math.PI) / 8
+    return `${width / 2 + radius * Math.sin(angle)},${midY - radius * Math.cos(angle)}`
+  }).join(' ')
+  const emblem = `<polygon points="${star}" fill="${shape}"/>
+    <path d="M ${ends[0] + scoop} ${midY} H ${width / 2 - height / 2.4} M ${width / 2 + height / 2.4} ${midY} H ${ends[1] - scoop}" stroke="${shape}" stroke-width="${edge / 2}" stroke-linecap="round"/>`
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">
+    <path d="${plaque(edge)}" fill="${background}" stroke="${shape}" stroke-width="${edge}"/>
+    <path d="${plaque(edge * 3.5)}" fill="none" stroke="${shape}" stroke-width="${edge / 2.5}"/>
+    ${ends.map((x) => diamond(x, height / 9)).join('')}
+    ${[edge * 2.2, width - edge * 2.2].flatMap((x) => [edge * 2.2, height - edge * 2.2].map((y) => `<circle cx="${x}" cy="${y}" r="${edge}" fill="${shape}"/>`)).join('')}
+    ${button === 'emblem' ? emblem : ''}
   </svg>`
   return sharp(Buffer.from(svg)).png().toBuffer()
 }
@@ -224,7 +250,7 @@ export const createFiles = async (
   // One at a time: the creations share a database connection
   const entries: (readonly [ImageKey, number])[] = []
   for (const [key, spec] of Object.entries(IMAGES) as [ImageKey, ImageSpec][]) {
-    const data = await (spec.pill ? drawPill(spec) : drawImage(spec))
+    const data = await (spec.button ? drawButton(spec) : drawImage(spec))
     const media = await payload.create({
       collection: 'media',
       // The blur placeholder is filled in by a hook of the collection

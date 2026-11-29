@@ -35,8 +35,12 @@ limited time, so the details of old linked events eventually disappear.
 
 ### Link buttons
 
-Buttons that open external sites. A button is a green oval by default. Each button can have its own
-graphic instead, e.g. a hand-drawn PNG with a transparent background:
+Buttons that open external sites. A button is an oval, green by default. Each button can have its
+own color: green, dark blue, gold, beige or light blue. The text and the border get colors that
+suit the chosen color.
+
+A button can have its own graphic instead of the oval, e.g. a hand-drawn PNG with a transparent
+background:
 
 - With the label on top, the graphic is stretched to the size of the button, so draw it wide.
 - With **The graphic already contains the text** ticked, the graphic is shown alone in its own

@@ -332,10 +332,29 @@ const pages: SeedPage[] = [
         block({
           blockType: 'link-buttons',
           buttons: [
-            { label: pick(l, ['Lyhyt', 'Short']), url: 'https://fyysikkokilta.fi' },
+            { label: pick(l, ['Vihreä', 'Green']), url: 'https://fyysikkokilta.fi' },
             {
-              label: pick(l, ['Painike, jossa on pitkä teksti', 'A button with a long label']),
-              url: 'https://fyysikkokilta.fi'
+              label: pick(l, ['Tummansininen', 'Dark blue']),
+              url: 'https://fyysikkokilta.fi',
+              color: 'darkblue'
+            },
+            {
+              label: pick(l, ['Kulta', 'Gold']),
+              url: 'https://fyysikkokilta.fi',
+              color: 'gold'
+            },
+            {
+              label: pick(l, ['Beige', 'Beige']),
+              url: 'https://fyysikkokilta.fi',
+              color: 'beige'
+            },
+            {
+              label: pick(l, [
+                'Vaaleansininen, jossa on pitkä teksti',
+                'Light blue with a long label'
+              ]),
+              url: 'https://fyysikkokilta.fi',
+              color: 'lightblue'
             },
             {
               label: pick(l, ['Oma grafiikka', 'Own graphic']),

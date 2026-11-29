@@ -262,24 +262,25 @@
   color: var(--color-fuusio-gold);
 }
 
-/* The one button shape of the site: long, narrow and oval.
-   To use a hand-drawn PNG instead, replace background-color and border-radius with
-   background: url('/button.png') center / 100% 100% no-repeat; */
+/* The one button shape of the site: long, narrow and oval. Green with beige text and border by
+   default. Set --btn-bg, --btn-text and --btn-border for another color, as the Link Buttons
+   block does. */
 @utility btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   padding: 0.5rem 3rem;
+  border: 2px solid var(--btn-border, var(--color-fuusio-beige));
   border-radius: 50%;
-  background-color: var(--color-fuusio-green);
-  color: var(--color-fuusio-beige);
+  background-color: var(--btn-bg, var(--color-fuusio-green));
+  color: var(--btn-text, var(--color-fuusio-beige));
   font-weight: 700;
   text-align: center;
   text-decoration: none;
   transition: transform 0.2s;
 
   &:hover {
-    color: var(--color-fuusio-beige);
+    color: var(--btn-text, var(--color-fuusio-beige));
     transform: scale(1.05);
   }
 }

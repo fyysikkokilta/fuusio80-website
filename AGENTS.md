@@ -110,7 +110,7 @@ Blocks are Payload CMS content blocks used inside the Lexical rich text editor. 
 
 Blocks are registered in the Lexical editor config and rendered via JSX converters in `src/components/RichText/index.tsx`.
 
-Existing blocks: Card, Collapsible, Events (events are added by hand in the block; linked ones read date, location, price and signup state from Ilmomasiina, see `src/lib/events.ts` and `src/lib/getEvents.ts`; layouts: list, tabs, calendar), LinkButtons (green oval, or an own uploaded graphic per button), PDFViewer, RotatablePlane, SectionCards, Team, TwoColumns.
+Existing blocks: Card, Collapsible, Events (events are added by hand in the block; linked ones read date, location, price and signup state from Ilmomasiina, see `src/lib/events.ts` and `src/lib/getEvents.ts`; layouts: list, tabs, calendar), LinkButtons (oval in one of the five theme colors per button, green by default, or an own uploaded graphic), PDFViewer, RotatablePlane, SectionCards, Team, TwoColumns.
 
 When adding a block or a block field, use it in the seed (`src/seed.ts`) too: the seeded site is the visual test of the theme and uses every block at least once.
 

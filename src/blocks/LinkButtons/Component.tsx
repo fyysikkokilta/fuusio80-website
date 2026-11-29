@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import type { CSSProperties } from 'react'
 
 import type { LinkButtonsBlock as LinkButtonsBlockType } from '@/payload-types'
 
@@ -7,18 +8,41 @@ interface LinkButtonsProps {
 }
 
 type LinkButton = NonNullable<LinkButtonsBlockType['buttons']>[number]
+type Color = NonNullable<LinkButton['color']>
+
+// The text and border color that suit each button color. All are names of fuusio-* color tokens.
+// The text is the one of beige and dark blue that is easier to read on the button, except on
+// green, where the design rules set beige. The border is gold or beige, whichever stands out more.
+const COLORS: Record<Color, { text: Color; border: Color }> = {
+  green: { text: 'beige', border: 'beige' },
+  darkblue: { text: 'beige', border: 'gold' },
+  gold: { text: 'darkblue', border: 'beige' },
+  beige: { text: 'darkblue', border: 'gold' },
+  lightblue: { text: 'darkblue', border: 'beige' }
+}
+
+const token = (color: Color) => `var(--color-fuusio-${color})`
 
 const HOVER = 'transition-transform hover:scale-105'
 
-// A button is the green oval by default. With an own graphic the graphic is the button: either
+// A button is a colored oval by default. With an own graphic the graphic is the button: either
 // stretched behind the label, or shown alone when the text is already drawn into it.
-const Button = ({ label, url, image, hideLabel }: LinkButton) => {
+const Button = ({ label, url, color, image, hideLabel }: LinkButton) => {
   const graphic = typeof image === 'object' && image?.url ? image : null
   const link = { href: url, target: '_blank', rel: 'noopener noreferrer' }
 
   if (!graphic) {
+    const background = color ?? 'green'
+    const { text, border } = COLORS[background]
+    // The colors are passed to the btn utility as CSS variables, see globals.css
+    const style = {
+      '--btn-bg': token(background),
+      '--btn-text': token(text),
+      '--btn-border': token(border)
+    } as CSSProperties
+
     return (
-      <a {...link} className="btn">
+      <a {...link} className="btn" style={style}>
         {label}
       </a>
     )

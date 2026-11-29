@@ -41,12 +41,29 @@ export const LinkButtonsBlock: Block = {
           ]
         },
         {
+          name: 'color',
+          type: 'select',
+          defaultValue: 'green',
+          options: [
+            { label: 'Green', value: 'green' },
+            { label: 'Dark blue', value: 'darkblue' },
+            { label: 'Gold', value: 'gold' },
+            { label: 'Beige', value: 'beige' },
+            { label: 'Light blue', value: 'lightblue' }
+          ],
+          admin: {
+            condition: (_data, siblingData) => !siblingData?.image,
+            description:
+              'Color of the button. The text and the border get colors that suit it. Green when left empty.'
+          }
+        },
+        {
           name: 'image',
           type: 'upload',
           relationTo: 'media',
           admin: {
             description:
-              'Optional own graphic for this button, e.g. a hand-drawn PNG with a transparent background. It replaces the green oval and is stretched to the size of the button, with the label on top.'
+              'Optional own graphic for this button, e.g. a hand-drawn PNG with a transparent background. It replaces the colored oval and is stretched to the size of the button, with the label on top.'
           }
         },
         {
