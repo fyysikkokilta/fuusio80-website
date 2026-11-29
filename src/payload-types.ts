@@ -764,6 +764,23 @@ export interface PartnerSection {
    * The title of the partner section.
    */
   title: string;
+  /**
+   * Main partners. Their logos are shown first, larger than the others and on rows of their own above the other partners.
+   */
+  mainPartners?:
+    | {
+        /**
+         * The name of the partner organization.
+         */
+        name: string;
+        /**
+         * The URL of the partner organization, starting with https://, e.g. https://example.com
+         */
+        link: string;
+        logo: number | Media;
+        id?: string | null;
+      }[]
+    | null;
   partners?:
     | {
         /**
@@ -771,12 +788,9 @@ export interface PartnerSection {
          */
         name: string;
         /**
-         * The URL of the partner organization.
+         * The URL of the partner organization, starting with https://, e.g. https://example.com
          */
         link: string;
-        /**
-         * The logo of the partner organization.
-         */
         logo: number | Media;
         id?: string | null;
       }[]
@@ -855,6 +869,14 @@ export interface FooterSelect<T extends boolean = true> {
  */
 export interface PartnerSectionSelect<T extends boolean = true> {
   title?: T;
+  mainPartners?:
+    | T
+    | {
+        name?: T;
+        link?: T;
+        logo?: T;
+        id?: T;
+      };
   partners?:
     | T
     | {

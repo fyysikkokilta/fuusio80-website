@@ -20,7 +20,7 @@ export const PageContent = ({ page, locale }: PageContentProps) => (
       <SiteHeader />
       <section id="page-content" tabIndex={-1} className="w-full flex-1 p-6 pb-12 outline-none">
         <div className={!page.fullWidth ? 'lg:ml-[20%]' : ''}>
-          <h1 className="font-display text-glow mb-8 w-fit pb-1 text-5xl wrap-break-word hyphens-auto">
+          <h1 className="font-display text-glow mb-8 max-w-full pb-1 text-4xl wrap-anywhere hyphens-auto sm:text-5xl">
             {page.title}
           </h1>
         </div>

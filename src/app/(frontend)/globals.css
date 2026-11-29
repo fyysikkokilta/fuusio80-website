@@ -73,6 +73,23 @@
     text-decoration-color: var(--color-fuusio-gold);
     text-decoration-thickness: 3px;
     text-underline-offset: 8px;
+    /* Long words wrap instead of overflowing on narrow screens */
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+
+  @media (max-width: 40rem) {
+    .prose-fk h1 {
+      font-size: 1.875rem;
+    }
+
+    .prose-fk h2 {
+      font-size: 1.5rem;
+    }
+
+    .prose-fk h3 {
+      font-size: 1.25rem;
+    }
   }
 
   /* Links */

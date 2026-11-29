@@ -40,7 +40,9 @@ export const SectionCards = ({ block }: SectionCardsProps) => (
               <div className="hero-glow absolute inset-0 opacity-60" aria-hidden="true" />
             )}
             <div className="relative translate-z-12 motion-reduce:transform-none">
-              <h2 className="font-display text-glow w-fit pb-1 text-4xl no-underline">{title}</h2>
+              <h2 className="font-display text-glow max-w-full pb-1 text-3xl wrap-anywhere hyphens-auto no-underline sm:text-4xl">
+                {title}
+              </h2>
               {description && (
                 <p className="text-fk-white mt-2 text-lg font-normal">{description}</p>
               )}
