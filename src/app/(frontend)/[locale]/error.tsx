@@ -34,25 +34,23 @@ export default function Error({
           unoptimized
         />
         <div
-          className="bg-fk-black relative flex flex-col items-center rounded-xl p-8 text-center shadow-xl"
+          className="border-fuusio-gold/50 bg-fuusio-darkblue/90 relative flex flex-col items-center rounded-2xl border p-8 text-center shadow-xl"
           role="alert"
           aria-live="assertive"
         >
-          <h2 className="text-fuusio-gold mb-4 text-4xl font-extrabold drop-shadow-lg">
-            {t('title')}
-          </h2>
-          <p className="text-fk-white mb-4 max-w-xl text-lg font-medium">{t('description')}</p>
-          <p className="text-fk-white mb-6 max-w-xl text-base">{t('contactInfo')}</p>
+          <h2 className="font-display text-glow mb-4 text-4xl drop-shadow-lg">{t('title')}</h2>
+          <p className="text-fuusio-beige mb-4 max-w-xl text-lg">{t('description')}</p>
+          <p className="text-fuusio-beige mb-6 max-w-xl text-base">{t('contactInfo')}</p>
           <div className="flex gap-4">
             <button
               onClick={() => reset()}
-              className="bg-fuusio-gold text-fk-black hover:bg-fk-yellow-dark mt-4 inline-block rounded-full px-6 py-3 font-bold shadow transition"
+              className="bg-fuusio-green text-fuusio-beige hover:text-fuusio-beige mt-4 inline-block rounded-full px-6 py-3 font-bold no-underline shadow transition-transform hover:scale-105"
             >
               {t('tryAgain')}
             </button>
             <Link
               href="/"
-              className="bg-fuusio-gold text-fk-black hover:bg-fk-yellow-dark mt-4 inline-block rounded-full px-6 py-3 font-bold shadow transition"
+              className="bg-fuusio-green text-fuusio-beige hover:text-fuusio-beige mt-4 inline-block rounded-full px-6 py-3 font-bold no-underline shadow transition-transform hover:scale-105"
             >
               {t('goHome')}
             </Link>

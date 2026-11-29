@@ -77,7 +77,7 @@ export const EventCard = async ({ event, locale, now, dimmed }: EventCardProps) 
             href={event.link}
             target="_blank"
             rel="noopener noreferrer"
-            className="bg-fuusio-gold text-fuusio-darkblue hover:text-fuusio-darkblue inline-flex items-center rounded-full px-6 py-2 font-bold no-underline transition-transform hover:scale-105"
+            className="bg-fuusio-green text-fuusio-beige hover:text-fuusio-beige inline-flex items-center rounded-full px-6 py-2 font-bold no-underline transition-transform hover:scale-105"
           >
             {signupState === 'open' ? t('signup') : t('moreInfo')}
           </a>

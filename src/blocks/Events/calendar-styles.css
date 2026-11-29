@@ -1,13 +1,14 @@
 :root {
   /* Fuusio 80 dark theme. The rest of this file comes from fk-web and only reads these variables. */
   --calendar-primary: var(--color-fuusio-gold);
-  --calendar-secondary: var(--color-fk-white);
-  --calendar-on-primary: var(--color-fk-black); /* Text and lines on top of yellow */
-  --calendar-background: var(--color-fuusio-beige);
+  --calendar-secondary: var(--color-fuusio-beige); /* Text on the dark background */
+  --calendar-on-primary: var(--color-fuusio-darkblue); /* Text and lines on top of yellow */
+  --calendar-background: rgb(0 39 79 / 0.85); /* Dark, like the event cards */
+  --calendar-today: rgb(216 180 53 / 0.2);
   --calendar-border: rgb(216 180 53 / 0.5);
   --calendar-grid-line: rgb(216 180 53 / 0.25);
   --calendar-hover: rgb(216 180 53 / 0.15);
-  --calendar-off-range: var(--color-fuusio-darkblue);
+  --calendar-off-range: rgb(0 0 0 / 0.35); /* Days of the neighbouring months */
 }
 
 .rbc-calendar {
@@ -17,6 +18,8 @@
   background: var(--calendar-background);
   border-radius: 8px;
   font-family: inherit;
+  /* The body text of the site is extra light, which is too thin for small numbers and labels */
+  font-weight: 400;
   color: var(--calendar-secondary);
 }
 
@@ -85,13 +88,12 @@
 }
 
 .rbc-date-cell.rbc-off-range {
-  color: #999;
+  opacity: 0.6;
 }
 
+/* A light tint, not solid yellow: the yellow events of the day must stay visible on it */
 .rbc-today {
-  background: var(--calendar-primary) !important;
-  color: var(--calendar-on-primary) !important;
-  font-weight: 700;
+  background: var(--calendar-today) !important;
 }
 
 .rbc-event {
@@ -286,11 +288,11 @@
 .rbc-current-time-indicator {
   background-color: var(--calendar-primary);
   height: 2px;
-  box-shadow: 0 1px 3px rgba(251, 219, 29, 0.5);
+  box-shadow: 0 1px 3px rgb(216 180 53 / 0.5);
 }
 
 .rbc-now {
-  color: var(--calendar-on-primary);
+  color: var(--calendar-primary);
   font-weight: 700;
 }
 

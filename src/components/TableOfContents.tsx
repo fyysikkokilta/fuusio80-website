@@ -220,7 +220,7 @@ export const TableOfContents = ({ show, richText }: TableOfContentsProps) => {
                     key={heading.id}
                     className={`rounded-md border-2 transition-colors duration-200 ${
                       activeId === heading.id
-                        ? 'bg-fuusio-gold text-fk-black border-fk-black'
+                        ? 'bg-fuusio-lightblue text-fuusio-darkblue border-fuusio-darkblue'
                         : 'border-transparent'
                     }`}
                     style={{
@@ -253,7 +253,7 @@ export const TableOfContents = ({ show, richText }: TableOfContentsProps) => {
               key={heading.id}
               className={`rounded-md border-2 transition-colors duration-200 ${
                 activeId === heading.id
-                  ? 'bg-fuusio-gold text-fk-black border-fk-black'
+                  ? 'bg-fuusio-lightblue text-fuusio-darkblue border-fuusio-darkblue'
                   : 'border-transparent'
               }`}
               style={{

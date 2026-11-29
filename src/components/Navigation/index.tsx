@@ -70,7 +70,7 @@ export const PlainHeader = () => {
   const navigation = useNavigation()
 
   return (
-    <header className="bg-fuusio-darkblue/85 text-fk-white sticky top-0 z-50 w-full backdrop-blur-md">
+    <header className="bg-fuusio-darkblue/85 text-fuusio-beige sticky top-0 z-50 w-full backdrop-blur-md">
       <div className="mx-auto w-full max-w-7xl">
         <HeaderMenus navigation={navigation} />
       </div>
@@ -255,7 +255,7 @@ export const SiteHeader = () => {
             ref={headerRef}
             // Tabbing into a hidden header brings it into view
             onFocusCapture={() => revealRef.current?.()}
-            className={`text-fk-white ${
+            className={`text-fuusio-beige ${
               // The docked background stops at the same points as the menu lines: 3rem is the
               // buffer (px-6) on both sides
               docked ? 'w-[calc(100%-3rem)] max-w-[calc(80rem-3rem)]' : 'w-full max-w-7xl'

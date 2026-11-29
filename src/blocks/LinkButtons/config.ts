@@ -39,6 +39,26 @@ export const LinkButtonsBlock: Block = {
                   : 'Enter a full URL starting with http:// or https://'
             }
           ]
+        },
+        {
+          name: 'image',
+          type: 'upload',
+          relationTo: 'media',
+          admin: {
+            description:
+              'Optional own graphic for this button, e.g. a hand-drawn PNG with a transparent background. It replaces the green oval and is stretched to the size of the button, with the label on top.'
+          }
+        },
+        {
+          name: 'hideLabel',
+          label: 'The graphic already contains the text',
+          type: 'checkbox',
+          defaultValue: false,
+          admin: {
+            condition: (_data, siblingData) => !!siblingData?.image,
+            description:
+              'Shows the graphic alone, in its own proportions. The label is still needed: screen readers read it.'
+          }
         }
       ]
     }

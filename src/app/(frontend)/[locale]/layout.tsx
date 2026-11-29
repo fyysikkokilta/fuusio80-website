@@ -35,11 +35,11 @@ export default async function RootLayout({ children }: LayoutProps<'/[locale]'>)
   return (
     <html
       lang={curLocale}
-      className={`${bodyFont.variable} ${bodyFont.className} ${displayFont.variable} selection:bg-fuusio-gold selection:text-fk-black scrollbar scrollbar-thumb-fuusio-gold scrollbar-track-fk-black scroll-pt-16`}
+      className={`${bodyFont.variable} ${bodyFont.className} ${displayFont.variable} selection:bg-fuusio-gold selection:text-fuusio-darkblue scrollbar scrollbar-thumb-fuusio-gold scrollbar-track-fuusio-darkblue scroll-pt-16 font-extralight`}
     >
-      <body className="bg-fuusio-darkblue text-fk-white flex min-h-dvh min-w-80 flex-1 shrink-0 flex-col items-center overflow-x-clip">
+      <body className="bg-fuusio-darkblue text-fuusio-beige flex min-h-dvh min-w-80 flex-1 shrink-0 flex-col items-center overflow-x-clip">
         <NextIntlClientProvider>
-          <NextTopLoader color="#d8b435" showSpinner={false} showForHashAnchor={false} />
+          <NextTopLoader color="#60878a" showSpinner={false} showForHashAnchor={false} />
           <SkipLink />
           <NavigationProvider navigation={navigation}>
             <div className="relative isolate flex w-full flex-1 flex-col">

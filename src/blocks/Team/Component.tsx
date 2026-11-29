@@ -41,7 +41,7 @@ export const Team = ({ block }: TeamProps) => (
           </div>
           <div className="p-3">
             <div className="font-bold">{name}</div>
-            {role && <div className="text-fk-gray-lightest text-sm">{role}</div>}
+            {role && <div className="text-fuusio-beige/70 text-sm">{role}</div>}
             <div className="mt-2 flex flex-col gap-1 text-sm">
               {email && (
                 <a href={`mailto:${email}`} className="inline-flex items-center gap-2 break-all">

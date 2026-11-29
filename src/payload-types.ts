@@ -237,6 +237,14 @@ export interface LinkButtonsBlock {
      * Full address of the external site, starting with https://
      */
     url: string;
+    /**
+     * Optional own graphic for this button, e.g. a hand-drawn PNG with a transparent background. It replaces the green oval and is stretched to the size of the button, with the label on top.
+     */
+    image?: (number | null) | Media;
+    /**
+     * Shows the graphic alone, in its own proportions. The label is still needed: screen readers read it.
+     */
+    hideLabel?: boolean | null;
     id?: string | null;
   }[];
   id?: string | null;

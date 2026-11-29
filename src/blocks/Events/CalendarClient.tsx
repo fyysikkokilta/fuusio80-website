@@ -42,7 +42,7 @@ const localizer = dateFnsLocalizer({
 function EventElement({ event, title }: EventProps<BigCalendarEvent>) {
   return (
     <a
-      className="text-fk-black flex h-full flex-col font-bold no-underline"
+      className="text-fuusio-darkblue flex h-full flex-col font-bold no-underline"
       href={event.resource.url ?? undefined}
       target="_blank"
       rel="noopener noreferrer"
@@ -58,7 +58,7 @@ function EventElement({ event, title }: EventProps<BigCalendarEvent>) {
 function MonthViewEventElement({ event, title }: EventProps<BigCalendarEvent>) {
   return (
     <a
-      className="text-fk-black flex h-full flex-col font-bold no-underline"
+      className="text-fuusio-darkblue flex h-full flex-col font-bold no-underline"
       href={event.resource.url ?? undefined}
       target="_blank"
       rel="noopener noreferrer"

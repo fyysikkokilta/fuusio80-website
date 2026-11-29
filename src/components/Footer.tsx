@@ -15,10 +15,10 @@ export const Footer = async ({ footer, locale }: FooterProps) => {
   const t = await getTranslations()
 
   return (
-    <footer className="bg-fk-black w-full py-12">
+    <footer className="border-fuusio-gold/50 bg-fuusio-darkblue w-full border-t py-12">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="text-center">
-          <div className="prose-p:text-fk-white">
+          <div className="prose-p:text-fuusio-beige">
             <RichText data={footer.content} locale={locale} />
           </div>
 
@@ -27,13 +27,13 @@ export const Footer = async ({ footer, locale }: FooterProps) => {
               <SocialIcon
                 url={social}
                 target="_blank"
-                fgColor="#d8b435"
-                bgColor="#000000"
+                fgColor="#60878a"
+                bgColor="#00274f"
                 key={index}
               />
             ))}
           </div>
-          <div className="text-fk-white text-md mt-8">
+          <div className="text-fuusio-beige text-md mt-8">
             {/* oxlint-disable-next-line react/purity -- server component, renders once per request */}
             {t('footer.copyright', { year: String(new Date().getFullYear()) })}
           </div>

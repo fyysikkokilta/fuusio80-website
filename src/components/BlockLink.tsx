@@ -48,12 +48,12 @@ export const BlockLink = ({ document, type = 'file', className = '' }: BlockLink
       href={url}
       target="_blank"
       rel="noopener noreferrer"
-      className={`border-fk-gray bg-fk-white hover:bg-fk-gray-lightest flex h-fit w-fit items-center gap-5 rounded-lg border p-4 shadow-sm ${className}`}
+      className={`border-fuusio-gold/50 bg-fuusio-darkblue/70 hover:border-fuusio-lightblue flex h-fit w-fit items-center gap-5 rounded-2xl border p-4 no-underline transition-colors ${className}`}
     >
       {getIcon(type)}
       <div className="flex-1">
-        <p className="text-fk-gray font-medium">{document.title}</p>
-        <p className="text-fk-gray-light text-xs">{getLabel(type)}</p>
+        <p className="text-fuusio-beige my-0! font-bold">{document.title}</p>
+        <p className="text-fuusio-beige/70 my-0! text-xs font-normal">{getLabel(type)}</p>
       </div>
       <ExternalLink size={24} />
     </Link>

@@ -48,9 +48,9 @@ export const PDFViewer = ({ block }: PDFViewerProps) => {
 
   return (
     <div className="mx-auto w-full max-w-4xl">
-      <div className="bg-fk-white border-fk-gray overflow-hidden rounded-lg border shadow-sm">
+      <div className="border-fuusio-gold/50 bg-fuusio-darkblue/70 overflow-hidden rounded-2xl border">
         {/* Header */}
-        <div className="border-fk-gray border-b px-6 py-4">
+        <div className="border-fuusio-gold/50 border-b px-6 py-4">
           <div className="flex items-center gap-4">
             {documents.length > 1 ? (
               <Select.Root
@@ -63,7 +63,7 @@ export const PDFViewer = ({ block }: PDFViewerProps) => {
                 modal={false}
               >
                 <Select.Trigger
-                  className="text-fk-gray focus-visible:ring-fuusio-gold group flex w-full items-center justify-between border-none bg-transparent text-lg font-semibold outline-none focus-visible:ring-2 focus-visible:ring-offset-0 focus-visible:outline-none"
+                  className="font-display text-glow focus-visible:ring-fuusio-gold group flex w-full cursor-pointer items-center justify-between border-none bg-transparent text-2xl outline-none focus-visible:ring-2 focus-visible:ring-offset-0 focus-visible:outline-none"
                   aria-label={t('pdfViewer.selectDocument')}
                 >
                   <Select.Value>
@@ -82,7 +82,7 @@ export const PDFViewer = ({ block }: PDFViewerProps) => {
                 <Select.Portal>
                   <Select.Positioner alignItemWithTrigger={false} className="z-50">
                     <Select.Popup
-                      className="mt-1 max-h-60 overflow-auto rounded-lg border-0 bg-white shadow-lg"
+                      className="border-fuusio-gold/50 bg-fuusio-darkblue text-fuusio-beige mt-1 max-h-60 overflow-auto rounded-xl border shadow-lg"
                       style={{ minWidth: 'var(--anchor-width)', width: 'var(--anchor-width)' }}
                     >
                       <Select.List>
@@ -93,10 +93,10 @@ export const PDFViewer = ({ block }: PDFViewerProps) => {
                             className={(state) =>
                               `flex cursor-pointer items-center justify-between px-4 py-2 transition-colors ${
                                 state.selected
-                                  ? 'bg-fuusio-gold text-fk-black'
+                                  ? 'bg-fuusio-gold text-fuusio-darkblue'
                                   : state.highlighted
-                                    ? 'bg-fk-gray-lightest text-fk-gray'
-                                    : 'text-fk-gray'
+                                    ? 'bg-fuusio-gold/15'
+                                    : ''
                               }`
                             }
                           >
@@ -112,12 +112,12 @@ export const PDFViewer = ({ block }: PDFViewerProps) => {
                 </Select.Portal>
               </Select.Root>
             ) : (
-              <span className="text-fk-gray text-lg font-semibold">{title}</span>
+              <span className="font-display text-glow text-2xl">{title}</span>
             )}
           </div>
         </div>
 
-        {/* PDF Viewer */}
+        {/* PDF Viewer. White behind the document, like paper, while it loads. */}
         <div className="bg-fk-white relative aspect-3/4 w-full">
           {/* oxlint-disable-next-line react/iframe-missing-sandbox */}
           <iframe
@@ -130,8 +130,8 @@ export const PDFViewer = ({ block }: PDFViewerProps) => {
         </div>
 
         {/* Footer */}
-        <div className="border-fk-gray bg-fk-white border-t px-6 py-3">
-          <div className="text-fk-gray flex items-center justify-between text-sm">
+        <div className="border-fuusio-gold/50 border-t px-6 py-3">
+          <div className="flex items-center justify-between text-sm">
             <div className="flex items-center gap-2">
               <FileText size={24} />
               {'PDF'}

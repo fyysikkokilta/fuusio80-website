@@ -23,7 +23,7 @@ export function MobileMenu({ navigation }: { navigation: MainNavigation }) {
 
   return (
     <Drawer.Root open={open} onOpenChange={setOpen} swipeDirection="right">
-      <nav className="text-fk-white border-fuusio-gold flex h-[58px] w-full items-center border-y px-2 py-1 font-bold lg:hidden">
+      <nav className="text-fuusio-beige border-fuusio-gold flex h-[58px] w-full items-center border-y px-2 py-1 font-bold lg:hidden">
         <NavbarBrand
           LinkElement={Link}
           logo={navigation.logo}
@@ -31,7 +31,7 @@ export function MobileMenu({ navigation }: { navigation: MainNavigation }) {
           onClose={close}
         />
         <Drawer.Trigger
-          className="text-fk-white hover:text-fuusio-gold ml-auto p-2"
+          className="text-fuusio-beige hover:text-fuusio-lightblue ml-auto p-2"
           aria-label={t('mainNavigation.openMenu')}
         >
           <Menu className="h-6 w-6" />
@@ -41,12 +41,12 @@ export function MobileMenu({ navigation }: { navigation: MainNavigation }) {
       <Drawer.Portal>
         <Drawer.Backdrop className="fixed inset-0 z-40 bg-black/50 opacity-[calc(1-var(--drawer-swipe-progress))] transition-opacity duration-300 ease-out data-ending-style:opacity-0 data-starting-style:opacity-0 data-swiping:duration-0 lg:hidden" />
         <Drawer.Viewport className="fixed inset-0 z-50 flex items-stretch justify-end lg:hidden">
-          <Drawer.Popup className="bg-fuusio-darkblue text-fk-white border-fuusio-gold/30 flex h-full w-[min(20rem,85vw)] transform-[translateX(var(--drawer-swipe-movement-x))] flex-col border-l transition-transform duration-300 ease-out data-ending-style:transform-[translateX(100%)] data-starting-style:transform-[translateX(100%)] data-swiping:select-none">
+          <Drawer.Popup className="bg-fuusio-darkblue text-fuusio-beige border-fuusio-gold/30 flex h-full w-[min(20rem,85vw)] transform-[translateX(var(--drawer-swipe-movement-x))] flex-col border-l transition-transform duration-300 ease-out data-ending-style:transform-[translateX(100%)] data-starting-style:transform-[translateX(100%)] data-swiping:select-none">
             <Drawer.Title className="sr-only">{t('mainNavigation.menu')}</Drawer.Title>
             <div className="border-fuusio-gold/30 flex h-12 shrink-0 items-center border-b pr-2">
               <LanguageSwitcher LinkElement={Link} onClick={close} />
               <Drawer.Close
-                className="text-fk-white hover:text-fuusio-gold ml-auto p-2"
+                className="text-fuusio-beige hover:text-fuusio-lightblue ml-auto p-2"
                 aria-label={t('mainNavigation.closeMenu')}
               >
                 <X className="h-6 w-6" />
@@ -56,7 +56,7 @@ export function MobileMenu({ navigation }: { navigation: MainNavigation }) {
               render={<ul />}
               role="menu"
               aria-label={t('mainNavigation.menu')}
-              className="bg-fuusio-darkblue text-fk-white min-h-0 flex-1 overflow-y-auto font-bold"
+              className="bg-fuusio-darkblue text-fuusio-beige min-h-0 flex-1 overflow-y-auto font-bold"
             >
               {navigation.items.map((item) => {
                 const itemPath = getPath(item)
@@ -72,8 +72,8 @@ export function MobileMenu({ navigation }: { navigation: MainNavigation }) {
                         href={itemPath}
                         className={
                           'flex w-full items-center justify-between px-4 py-3 text-left font-bold ' +
-                          'hover:text-fuusio-gold focus-visible:relative' +
-                          (isActiveItem ? ' text-fuusio-gold' : '')
+                          'hover:text-fuusio-lightblue focus-visible:relative' +
+                          (isActiveItem ? ' text-fuusio-lightblue' : '')
                         }
                         onClick={close}
                       >
@@ -97,8 +97,8 @@ export function MobileMenu({ navigation }: { navigation: MainNavigation }) {
                           aria-haspopup="menu"
                           className={
                             'group flex w-full items-center justify-between px-4 py-3 text-left font-bold ' +
-                            'hover:text-fuusio-gold border-fuusio-gold border-b-4 focus-visible:relative' +
-                            (childIsActive ? ' text-fuusio-gold' : '')
+                            'hover:text-fuusio-lightblue border-fuusio-lightblue border-b-4 focus-visible:relative' +
+                            (childIsActive ? ' text-fuusio-lightblue' : '')
                           }
                         >
                           {item.label}
@@ -117,8 +117,8 @@ export function MobileMenu({ navigation }: { navigation: MainNavigation }) {
                                   onClick={close}
                                   className={
                                     'block px-4 py-2 font-bold ' +
-                                    'hover:text-fuusio-gold' +
-                                    (isActiveChild ? ' text-fuusio-gold' : '')
+                                    'hover:text-fuusio-lightblue' +
+                                    (isActiveChild ? ' text-fuusio-lightblue' : '')
                                   }
                                 >
                                   {child.label}

@@ -34,7 +34,7 @@ export const SectionCards = ({ block }: SectionCardsProps) => (
                   sizes="(max-width: 640px) 100vw, 50vw"
                   className="object-cover"
                 />
-                <div className="from-fk-black absolute inset-0 bg-linear-to-t to-transparent" />
+                <div className="from-fuusio-darkblue absolute inset-0 bg-linear-to-t to-transparent" />
               </>
             ) : (
               <div className="hero-glow absolute inset-0 opacity-60" aria-hidden="true" />
@@ -44,11 +44,11 @@ export const SectionCards = ({ block }: SectionCardsProps) => (
                 {title}
               </h2>
               {description && (
-                <p className="text-fk-white mt-2 text-lg font-normal">{description}</p>
+                <p className="text-fuusio-beige mt-2 text-lg font-normal">{description}</p>
               )}
               <ArrowRight
                 aria-hidden="true"
-                className="text-fuusio-gold mt-4 transition-transform duration-300 group-hover:translate-x-2"
+                className="text-fuusio-lightblue mt-4 transition-transform duration-300 group-hover:translate-x-2"
                 size={28}
               />
             </div>
