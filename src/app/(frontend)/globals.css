@@ -12,6 +12,7 @@
   --color-fuusio-lightblue: #60878a; /* Blue: accent, links */
   --color-fuusio-gold: #d8b435; /* Yellow: headings, lines, highlights */
   --color-fuusio-green: #7c9767; /* Green: buttons */
+  --color-fuusio-orange: #b26f00; /* Orange: buttons and their borders */
 
   --color-fk-white: #ffffff; /* FK white */
 
@@ -44,12 +45,6 @@
   --color-fk-purple: #6f42c1; /* Website purple */
   --color-fk-purple-light: #ac9aeb; /* Website purple light */
   --color-fk-purple-dark: #4d2e84; /* Website purple dark */
-}
-
-/* Orange is only used through var() in an inline style (the Link Buttons block), which Tailwind
-   does not see. Without static it would be left out of the CSS as unused. */
-@theme static {
-  --color-fuusio-orange: #b26f00; /* Orange: buttons */
 }
 
 @layer base {
@@ -268,15 +263,15 @@
   color: var(--color-fuusio-gold);
 }
 
-/* The one button shape of the site: long, narrow and oval. Green with beige text and border by
-   default. Set --btn-bg, --btn-text and --btn-border for another color, as the Link Buttons
-   block does. */
+/* The one button shape of the site: long, narrow and oval. Green with beige text and an orange
+   border by default. Set --btn-bg, --btn-text and --btn-border for another color, as the Link
+   Buttons block does. */
 @utility btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   padding: 0.5rem 3rem;
-  border: 2px solid var(--btn-border, var(--color-fuusio-beige));
+  border: 3px solid var(--btn-border, var(--color-fuusio-orange));
   border-radius: 50%;
   background-color: var(--btn-bg, var(--color-fuusio-green));
   color: var(--btn-text, var(--color-fuusio-beige));

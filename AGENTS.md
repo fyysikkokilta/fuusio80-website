@@ -150,7 +150,7 @@ The site follows the Fuusio 80 design rules. Use only the `fuusio-*` color token
 | `fuusio-beige`     | `#ddd3a3` | Body text, button text                            |
 | `fuusio-green`     | `#7c9767` | Buttons                                           |
 | `fuusio-lightblue` | `#60878a` | Links, hover and active states                    |
-| `fuusio-orange`    | `#b26f00` | A color choice of the Link Buttons block          |
+| `fuusio-orange`    | `#b26f00` | Border of the green button, a Link Buttons color  |
 
 - Panels and cards: `border-fuusio-gold/50 bg-fuusio-darkblue/70 rounded-2xl border` (see `EventCard.tsx`).
 - Headings outside rich text: `font-display text-glow`. Buttons of the Link Buttons block: the `btn` utility.

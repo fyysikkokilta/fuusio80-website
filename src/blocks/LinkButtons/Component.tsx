@@ -12,12 +12,13 @@ type Color = NonNullable<LinkButton['color']>
 
 // The text and border color that suit each button color. All are names of fuusio-* color tokens.
 // The text is the one of beige and dark blue that is easier to read on the button, except on
-// green, where the design rules set beige. The border is gold or beige, whichever stands out more.
+// green, where the design rules set beige. The border is orange on the light and green
+// buttons, and gold or beige on the others, whichever stands out more.
 const COLORS: Record<Color, { text: Color; border: Color }> = {
-  green: { text: 'beige', border: 'beige' },
+  green: { text: 'beige', border: 'orange' },
   darkblue: { text: 'beige', border: 'gold' },
-  gold: { text: 'darkblue', border: 'beige' },
-  beige: { text: 'darkblue', border: 'gold' },
+  gold: { text: 'darkblue', border: 'orange' },
+  beige: { text: 'darkblue', border: 'orange' },
   lightblue: { text: 'darkblue', border: 'beige' },
   orange: { text: 'darkblue', border: 'beige' }
 }

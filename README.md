@@ -58,7 +58,7 @@ The look follows the Fuusio 80 design rules. Colors and fonts are set in
 | Light yellow | `#ddd3a3` | `fuusio-beige`     | Body text, button text              |
 | Green        | `#7c9767` | `fuusio-green`     | Buttons                             |
 | Blue         | `#60878a` | `fuusio-lightblue` | Links, menu hover and active states |
-| Orange       | `#b26f00` | `fuusio-orange`    | A color choice of the link buttons  |
+| Orange       | `#b26f00` | `fuusio-orange`    | Border of the green button, buttons |
 
 - **Headings**: Glass Antiqua. It has one weight only, so headings cannot be bold.
 - **Body text**: Fraunces, ExtraLight 200.
