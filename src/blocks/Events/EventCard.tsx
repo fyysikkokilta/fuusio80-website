@@ -73,12 +73,7 @@ export const EventCard = async ({ event, locale, now, dimmed }: EventCardProps) 
       )}
       {event.link && (
         <div className={`mt-4 flex flex-wrap items-center gap-4 ${dim}`}>
-          <a
-            href={event.link}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="bg-fuusio-green text-fuusio-beige hover:text-fuusio-beige inline-flex items-center rounded-full px-6 py-2 font-bold no-underline transition-transform hover:scale-105"
-          >
+          <a href={event.link} target="_blank" rel="noopener noreferrer" className="btn">
             {signupState === 'open' ? t('signup') : t('moreInfo')}
           </a>
           {signupState === 'notYetOpen' && event.registrationStart && (

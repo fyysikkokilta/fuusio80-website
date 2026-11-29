@@ -48,10 +48,11 @@ const Button = ({ label, url, image, hideLabel }: LinkButton) => {
   )
 }
 
-// Every button is at least 14rem wide, so labels do not wrap into thin columns. The grid puts as
-// many buttons on a row as fit and stretches them evenly to fill it; on a narrow screen they stack.
+// Every column is at least 14rem wide, so labels do not wrap into thin columns. The grid puts as
+// many columns on a row as fit and stretches them evenly to fill it; on a narrow screen they stack.
+// A button is at most 20rem wide and sits centered in its column.
 export const LinkButtons = ({ block }: LinkButtonsProps) => (
-  <div className="not-prose my-8 grid grid-cols-[repeat(auto-fit,minmax(min(100%,14rem),1fr))] gap-4">
+  <div className="not-prose my-8 grid grid-cols-[repeat(auto-fit,minmax(min(100%,14rem),1fr))] justify-items-center gap-4 *:w-full *:max-w-80">
     {block.buttons?.map(({ id, ...button }) => (
       <Button key={id} {...button} />
     ))}
