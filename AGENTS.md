@@ -110,7 +110,7 @@ Blocks are Payload CMS content blocks used inside the Lexical rich text editor. 
 
 Blocks are registered in the Lexical editor config and rendered via JSX converters in `src/components/RichText/index.tsx`.
 
-Existing blocks: Card, Collapsible, Events (events are added by hand in the block; linked ones read date, location, price and signup state from Ilmomasiina, see `src/lib/events.ts` and `src/lib/getEvents.ts`; layouts: list, tabs, calendar), LinkButtons (oval in one of the five theme colors per button, green by default, or an own uploaded graphic), PDFViewer, RotatablePlane, SectionCards, Team, TwoColumns.
+Existing blocks: Card, Collapsible, Events (events are added by hand in the block; linked ones read date, location, price and signup state from Ilmomasiina, see `src/lib/events.ts` and `src/lib/getEvents.ts`; layouts: list, tabs, calendar), LinkButtons (oval in one of the six theme colors per button, green by default, or an own uploaded graphic), PDFViewer, RotatablePlane, SectionCards, Team, TwoColumns.
 
 When adding a block or a block field, use it in the seed (`src/seed.ts`) too: the seeded site is the visual test of the theme and uses every block at least once.
 
@@ -150,6 +150,7 @@ The site follows the Fuusio 80 design rules. Use only the `fuusio-*` color token
 | `fuusio-beige`     | `#ddd3a3` | Body text, button text                            |
 | `fuusio-green`     | `#7c9767` | Buttons                                           |
 | `fuusio-lightblue` | `#60878a` | Links, hover and active states                    |
+| `fuusio-orange`    | `#b26f00` | A color choice of the Link Buttons block          |
 
 - Panels and cards: `border-fuusio-gold/50 bg-fuusio-darkblue/70 rounded-2xl border` (see `EventCard.tsx`).
 - Headings outside rich text: `font-display text-glow`. Buttons of the Link Buttons block: the `btn` utility.

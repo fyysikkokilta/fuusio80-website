@@ -240,7 +240,7 @@ export interface LinkButtonsBlock {
     /**
      * Color of the button. The text and the border get colors that suit it. Green when left empty.
      */
-    color?: ('green' | 'darkblue' | 'gold' | 'beige' | 'lightblue') | null;
+    color?: ('green' | 'darkblue' | 'gold' | 'beige' | 'lightblue' | 'orange') | null;
     /**
      * Optional own graphic for this button, e.g. a hand-drawn PNG with a transparent background. It replaces the colored oval and is stretched to the size of the button, with the label on top.
      */

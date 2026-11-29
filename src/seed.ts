@@ -357,6 +357,11 @@ const pages: SeedPage[] = [
               color: 'lightblue'
             },
             {
+              label: pick(l, ['Oranssi', 'Orange']),
+              url: 'https://fyysikkokilta.fi',
+              color: 'orange'
+            },
+            {
               label: pick(l, ['Oma grafiikka', 'Own graphic']),
               url: 'https://fyysikkokilta.fi',
               image: files.images.buttonA

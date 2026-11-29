@@ -36,7 +36,7 @@ limited time, so the details of old linked events eventually disappear.
 ### Link buttons
 
 Buttons that open external sites. A button is an oval, green by default. Each button can have its
-own color: green, dark blue, gold, beige or light blue. The text and the border get colors that
+own color: green, dark blue, gold, beige, light blue or orange. The text and the border get colors that
 suit the chosen color.
 
 A button can have its own graphic instead of the oval, e.g. a hand-drawn PNG with a transparent
@@ -58,8 +58,7 @@ The look follows the Fuusio 80 design rules. Colors and fonts are set in
 | Light yellow | `#ddd3a3` | `fuusio-beige`     | Body text, button text              |
 | Green        | `#7c9767` | `fuusio-green`     | Buttons                             |
 | Blue         | `#60878a` | `fuusio-lightblue` | Links, menu hover and active states |
-
-The palette also has an orange (`#b26f00`) that the site does not use yet.
+| Orange       | `#b26f00` | `fuusio-orange`    | A color choice of the link buttons  |
 
 - **Headings**: Glass Antiqua. It has one weight only, so headings cannot be bold.
 - **Body text**: Fraunces, ExtraLight 200.

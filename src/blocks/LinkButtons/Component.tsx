@@ -18,7 +18,8 @@ const COLORS: Record<Color, { text: Color; border: Color }> = {
   darkblue: { text: 'beige', border: 'gold' },
   gold: { text: 'darkblue', border: 'beige' },
   beige: { text: 'darkblue', border: 'gold' },
-  lightblue: { text: 'darkblue', border: 'beige' }
+  lightblue: { text: 'darkblue', border: 'beige' },
+  orange: { text: 'darkblue', border: 'beige' }
 }
 
 const token = (color: Color) => `var(--color-fuusio-${color})`

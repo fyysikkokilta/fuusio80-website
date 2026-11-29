@@ -46,6 +46,12 @@
   --color-fk-purple-dark: #4d2e84; /* Website purple dark */
 }
 
+/* Orange is only used through var() in an inline style (the Link Buttons block), which Tailwind
+   does not see. Without static it would be left out of the CSS as unused. */
+@theme static {
+  --color-fuusio-orange: #b26f00; /* Orange: buttons */
+}
+
 @layer base {
   /* Set default text color for prose */
   .prose-fk {

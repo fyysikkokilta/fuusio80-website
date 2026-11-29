@@ -49,7 +49,8 @@ export const LinkButtonsBlock: Block = {
             { label: 'Dark blue', value: 'darkblue' },
             { label: 'Gold', value: 'gold' },
             { label: 'Beige', value: 'beige' },
-            { label: 'Light blue', value: 'lightblue' }
+            { label: 'Light blue', value: 'lightblue' },
+            { label: 'Orange', value: 'orange' }
           ],
           admin: {
             condition: (_data, siblingData) => !siblingData?.image,
