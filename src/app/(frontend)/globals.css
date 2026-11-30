@@ -68,28 +68,26 @@
     font-family: var(--font-display);
     font-weight: 400;
     color: var(--color-fuusio-gold);
-    text-decoration: underline;
-    text-decoration-style: wavy;
-    text-decoration-color: var(--color-fuusio-gold);
-    text-decoration-thickness: 3px;
-    text-underline-offset: 8px;
     /* Long words wrap instead of overflowing on narrow screens */
     overflow-wrap: anywhere;
     hyphens: auto;
   }
 
-  @media (max-width: 40rem) {
-    .prose-fk h1 {
-      font-size: 1.875rem;
-    }
+  /* The content has no H1 (the page title is the H1), so only the subheadings are sized here, without
+     underline. The sizes are those of Tailwind Typography (1.5em, 1.25em, 1em, and the body size
+     for h5 and h6) made 20% larger. */
+  .prose-fk h2 {
+    font-size: 1.8em;
+  }
 
-    .prose-fk h2 {
-      font-size: 1.5rem;
-    }
+  .prose-fk h3 {
+    font-size: 1.5em;
+  }
 
-    .prose-fk h3 {
-      font-size: 1.25rem;
-    }
+  .prose-fk h4,
+  .prose-fk h5,
+  .prose-fk h6 {
+    font-size: 1.2em;
   }
 
   /* Links */
