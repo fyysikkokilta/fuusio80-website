@@ -18,10 +18,12 @@ export function DesktopMenu({ navigation }: { navigation: MainNavigation }) {
   return (
     <NavigationMenu.Root
       aria-label={t('mainNavigation.menu')}
-      className="text-fuusio-beige border-fuusio-gold hidden w-full min-w-max items-center justify-between border-y px-2 py-1 font-bold md:flex md:px-12"
+      className="text-fuusio-beige border-fuusio-gold hidden w-full items-center justify-between border-y px-2 py-1 font-bold md:flex md:px-12"
     >
       <NavigationMenu.List role="menubar" className="relative flex w-full items-center">
-        <NavigationMenu.Item role="menuitem">
+        {/* The logo and the language button keep their size; when the bar is too short only the
+            labels of the items give way, by wrapping onto two lines at their spaces */}
+        <NavigationMenu.Item role="menuitem" className="shrink-0">
           <NavbarBrand LinkElement={Link} logo={navigation.logo} title={navigation.title} />
         </NavigationMenu.Item>
 
@@ -106,7 +108,7 @@ export function DesktopMenu({ navigation }: { navigation: MainNavigation }) {
             padding, ml-8 and 8px of its own padding. Without items it takes the right end itself. */}
         <NavigationMenu.Item
           role="menuitem"
-          className={navigation.items.length === 0 ? 'ml-auto' : ''}
+          className={navigation.items.length === 0 ? 'ml-auto shrink-0' : 'shrink-0'}
         >
           <LanguageSwitcher LinkElement={Link} className="ml-8" />
         </NavigationMenu.Item>
@@ -157,7 +159,8 @@ function Arrow(props: React.ComponentProps<'svg'>) {
 const topLevelClassName =
   'box-border flex items-center justify-center h-12 border-b-4 ' +
   'px-2 text-fuusio-beige font-bold ' +
-  'leading-6 no-underline ' +
+  // leading-5: a label that wraps onto two lines (40px) fits above the 4px border in the 48px item
+  'text-center leading-5 no-underline ' +
   'hover:text-fuusio-lightblue active:text-fuusio-lightblue data-popup-open:text-fuusio-lightblue ' +
   'focus-visible:relative'
 
