@@ -18,15 +18,11 @@ export function DesktopMenu({ navigation }: { navigation: MainNavigation }) {
   return (
     <NavigationMenu.Root
       aria-label={t('mainNavigation.menu')}
-      className="text-fuusio-beige border-fuusio-gold hidden w-full min-w-max items-center justify-between border-y px-2 py-1 font-bold lg:flex lg:px-8 xl:px-12"
+      className="text-fuusio-beige border-fuusio-gold hidden w-full min-w-max items-center justify-between border-y px-2 py-1 font-bold md:flex md:px-12"
     >
       <NavigationMenu.List role="menubar" className="relative flex w-full items-center">
         <NavigationMenu.Item role="menuitem">
           <NavbarBrand LinkElement={Link} logo={navigation.logo} title={navigation.title} />
-        </NavigationMenu.Item>
-
-        <NavigationMenu.Item role="menuitem">
-          <LanguageSwitcher LinkElement={Link} />
         </NavigationMenu.Item>
 
         {navigation.items.map((item, i) => {
@@ -104,6 +100,16 @@ export function DesktopMenu({ navigation }: { navigation: MainNavigation }) {
 
           return null
         })}
+
+        {/* At the right end. The text of the items is 16px apart (the px-2 of both neighbours), and the
+            language switcher is three times that, 48px, from the last item: 8px of the item's own
+            padding, ml-8 and 8px of its own padding. Without items it takes the right end itself. */}
+        <NavigationMenu.Item
+          role="menuitem"
+          className={navigation.items.length === 0 ? 'ml-auto' : ''}
+        >
+          <LanguageSwitcher LinkElement={Link} className="ml-8" />
+        </NavigationMenu.Item>
       </NavigationMenu.List>
 
       <NavigationMenu.Portal>

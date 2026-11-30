@@ -7,9 +7,15 @@ import { usePathname } from '@/i18n/navigation'
 type LanguageSwitcherProps = {
   LinkElement: React.ElementType
   onClick?: () => void
+  /** The margin around the link. */
+  className?: string
 }
 
-export function LanguageSwitcher({ LinkElement, onClick }: LanguageSwitcherProps) {
+export function LanguageSwitcher({
+  LinkElement,
+  onClick,
+  className = 'mx-2'
+}: LanguageSwitcherProps) {
   const locale = useLocale()
   const t = useTranslations('languageSwitcher')
   const pathname = usePathname()
@@ -23,7 +29,7 @@ export function LanguageSwitcher({ LinkElement, onClick }: LanguageSwitcherProps
       href={pathname}
       locale={alternativeLocale}
       aria-label={t('switchLanguage')}
-      className="text-fuusio-beige mx-2 box-border flex items-center justify-center px-2 text-xl leading-6 font-bold tracking-wide uppercase no-underline focus-visible:relative"
+      className={`text-fuusio-beige box-border flex items-center justify-center px-2 text-xl leading-6 font-bold tracking-wide uppercase no-underline focus-visible:relative ${className}`}
       onClick={onClick}
     >
       {alternativeLabel}

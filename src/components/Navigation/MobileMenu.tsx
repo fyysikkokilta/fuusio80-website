@@ -23,7 +23,7 @@ export function MobileMenu({ navigation }: { navigation: MainNavigation }) {
 
   return (
     <Drawer.Root open={open} onOpenChange={setOpen} swipeDirection="right">
-      <nav className="text-fuusio-beige border-fuusio-gold flex h-[58px] w-full items-center border-y px-2 py-1 font-bold lg:hidden">
+      <nav className="text-fuusio-beige border-fuusio-gold flex h-[82px] w-full items-center border-y px-2 py-1 font-bold md:hidden">
         <NavbarBrand
           LinkElement={Link}
           logo={navigation.logo}
@@ -39,8 +39,8 @@ export function MobileMenu({ navigation }: { navigation: MainNavigation }) {
       </nav>
 
       <Drawer.Portal>
-        <Drawer.Backdrop className="fixed inset-0 z-40 bg-black/50 opacity-[calc(1-var(--drawer-swipe-progress))] transition-opacity duration-300 ease-out data-ending-style:opacity-0 data-starting-style:opacity-0 data-swiping:duration-0 lg:hidden" />
-        <Drawer.Viewport className="fixed inset-0 z-50 flex items-stretch justify-end lg:hidden">
+        <Drawer.Backdrop className="fixed inset-0 z-40 bg-black/50 opacity-[calc(1-var(--drawer-swipe-progress))] transition-opacity duration-300 ease-out data-ending-style:opacity-0 data-starting-style:opacity-0 data-swiping:duration-0 md:hidden" />
+        <Drawer.Viewport className="fixed inset-0 z-50 flex items-stretch justify-end md:hidden">
           <Drawer.Popup className="bg-fuusio-darkblue text-fuusio-beige border-fuusio-gold/30 flex h-full w-[min(20rem,85vw)] transform-[translateX(var(--drawer-swipe-movement-x))] flex-col border-l transition-transform duration-300 ease-out data-ending-style:transform-[translateX(100%)] data-starting-style:transform-[translateX(100%)] data-swiping:select-none">
             <Drawer.Title className="sr-only">{t('mainNavigation.menu')}</Drawer.Title>
             <div className="border-fuusio-gold/30 flex h-12 shrink-0 items-center border-b pr-2">

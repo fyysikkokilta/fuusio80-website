@@ -4,6 +4,7 @@ import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import { type CSSProperties, useEffect, useRef, useState } from 'react'
 
+import { BRAND_LOGO_HEIGHT_PX } from '@/components/NavbarBrand'
 import type { MainNavigation } from '@/payload-types'
 
 import { DesktopMenu } from './DesktopMenu'
@@ -24,11 +25,11 @@ const WIDE_QUERY = '(min-width: 1143px)'
 // LOGO_PX wide; at the header it is scaled down to the header logo's height.
 const LOGO_PX = 100
 const REST_TOP_PX = 16
-const HEADER_LOGO_HEIGHT_PX = 48
+const HEADER_LOGO_HEIGHT_PX = BRAND_LOGO_HEIGHT_PX
 // Space above the logo in the header: the top line (1px) and the padding below it (4px)
 const HEADER_LOGO_TOP_PX = 5
-// NOTE: the flight assumes the header's logo fills the full height of the navigation bar: 48px
-// tall (h-12, width follows the image; see NavbarBrand), at the very top, with its left edge
+// NOTE: the flight assumes the header's logo fills the full height of the navigation bar: 72px
+// tall (BRAND_LOGO_HEIGHT_PX, width follows the image; see NavbarBrand), at the very top, with its left edge
 // HEADER_LOGO_INSET_PX in from the column edge. If the header logo image has empty space around it,
 // the floating logo will not line up with it at the swap. The same applies when the floating logo
 // is a different image than the header logo.
