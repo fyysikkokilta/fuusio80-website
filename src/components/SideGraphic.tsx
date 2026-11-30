@@ -4,7 +4,7 @@ import { useEffect, useRef } from 'react'
 
 interface SideGraphicProps {
   url: string
-  /** Size of the image in pixels. It is drawn at this size, or smaller if the free space is narrower. */
+  /** Size of the image in pixels. Only its proportions are used: it is drawn at SIDE_WIDTH. */
   width: number
   height: number
 }
@@ -12,16 +12,25 @@ interface SideGraphicProps {
 // How fast the graphic scrolls compared to the page. 0.5 is half the speed.
 const SCROLL_SPEED = 0.5
 
-// The width of the center column (max-w-7xl). The graphic uses the free space beside it.
-const COLUMN_WIDTH = '80rem'
-// The narrowest a side gets: on screens with less free space than this, such as phones, the
-// graphic keeps this width and its inner part lies under the page content.
-const MIN_WIDTH = 'clamp(6rem, 24vw, 14rem)'
-// Each side is as wide as the free space beside the center column, but never wider than the image
-// itself and never narrower than MIN_WIDTH. The image is scaled to that width, keeping its
-// proportions.
-const sideWidth = (imageWidth: number) =>
-  `min(${imageWidth}px, max(${MIN_WIDTH}, calc((100% - ${COLUMN_WIDTH}) / 2)))`
+// The width of the center column (max-w-3xl). The graphic shrinks as the free space beside it does.
+const COLUMN_WIDTH = '48rem'
+// The earlier graphic was 1089px wide and 525px of that was empty, and it was scaled so that the
+// whole image, empty part included, filled the free space. So the artwork only filled this share
+// of the space. The sizes below were set for that, so they are kept for the artwork alone.
+const ARTWORK_SHARE = (1089 - 525) / 1089
+// The widest the graphic gets (116px): what the artwork showed of the earlier strip at its widest
+// setting, 14rem.
+const MAX_WIDTH = `calc(14rem * ${ARTWORK_SHARE})`
+// The narrowest the graphic gets: on screens with less free space than this, such as phones, it
+// keeps this width and its inner part lies under the page content. This is what the earlier
+// clamp(6rem, 24vw, 14rem) strip showed of its artwork.
+const MIN_WIDTH = `calc(clamp(6rem, 24vw, 14rem) * ${ARTWORK_SHARE})`
+// The width the artwork had beside the center column: its share of the free space.
+const FREE_WIDTH = `calc((100% - ${COLUMN_WIDTH}) / 2 * ${ARTWORK_SHARE})`
+// Each side is as wide as the free space beside the center column allows, but never wider than
+// MAX_WIDTH and never narrower than MIN_WIDTH. The image is scaled to that width, keeping its
+// proportions, so it must not have empty space around the artwork.
+const SIDE_WIDTH = `min(${MAX_WIDTH}, max(${MIN_WIDTH}, ${FREE_WIDTH}))`
 
 // A graphic tiled downwards along the very left edge of the page, and mirrored on the right edge.
 // It sits above the page background and below the center column. While scrolling it moves at half
@@ -71,7 +80,7 @@ export const SideGraphic = ({ url, width, height }: SideGraphicProps) => {
         sideRefs.current[index] = element
       }}
       className={`absolute inset-y-0 ${position} overflow-hidden`}
-      style={{ width: sideWidth(width), transform: mirrored ? 'scaleX(-1)' : undefined }}
+      style={{ width: SIDE_WIDTH, transform: mirrored ? 'scaleX(-1)' : undefined }}
     >
       <div
         ref={(element) => {
@@ -91,9 +100,10 @@ export const SideGraphic = ({ url, width, height }: SideGraphicProps) => {
 
   return (
     // Faint on screens where much of it lies under the page content, so the content stays easy to
-    // read. From 1500px on most of it is beside the content, and it is shown in full.
+    // read. From 988px on (the center column plus 110px free on each side) most of it is beside the
+    // content, and it is shown in full.
     <div
-      className="pointer-events-none absolute inset-0 overflow-hidden opacity-35 min-[1500px]:opacity-100"
+      className="pointer-events-none absolute inset-0 overflow-hidden opacity-35 min-[988px]:opacity-100"
       aria-hidden="true"
     >
       {side('left-0', false, 0)}

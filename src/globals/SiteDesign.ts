@@ -40,7 +40,7 @@ export const SiteDesign: GlobalConfig = {
       relationTo: 'media',
       admin: {
         description:
-          'Graphic along the very left edge of the page, mirrored on the right edge. It tiles downwards over the background, behind the center column, and scrolls at half the speed of the page. It must tile seamlessly top to bottom. It is drawn at its own pixel size in the free space beside the center column, scaled down to fit that space if it is wider. On screens without free space, such as phones, it is shown as a narrower strip whose inner part lies under the page content.'
+          'Graphic along the very left edge of the page, mirrored on the right edge. It tiles downwards over the background, behind the center column, and scrolls at half the speed of the page. It must tile seamlessly top to bottom. It is drawn at most 116px wide, whatever the size of the image, with its height following the proportions of the image. As the screen gets narrower it shrinks with the free space beside the center column, down to a minimum (about 12% of the screen width, between 50px and 116px) from which on its inner part lies under the page content. The image must not have empty space around the artwork: it is scaled as a whole.'
       }
     }
   ],
