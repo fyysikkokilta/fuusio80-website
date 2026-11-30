@@ -14,8 +14,9 @@ import { useNavigation } from './NavigationProvider'
 const HIDE_AFTER_SCROLL_PX = 80
 // Ignore scroll movements smaller than this when deciding whether the user scrolls up or down
 const DIRECTION_SLOP_PX = 6
-// From this width on there is room for the logo beside the center column (max-w-7xl)
-const WIDE_QUERY = '(min-width: 1655px)'
+// From this width on there is room for the logo beside the center column (max-w-3xl): the column
+// (768px) plus 187px of free space on each side. Keep in step with the two min-[1143px] classes below.
+const WIDE_QUERY = '(min-width: 1143px)'
 
 // The floating logo flies between its resting place (in the middle of the free space left of the
 // center column, near the top of the window) and the place of the logo in the header. While it
@@ -31,8 +32,8 @@ const HEADER_LOGO_TOP_PX = 5
 // HEADER_LOGO_INSET_PX in from the column edge. If the header logo image has empty space around it,
 // the floating logo will not line up with it at the swap. The same applies when the floating logo
 // is a different image than the header logo.
-// The center column (max-w-7xl) and the left padding of the header menu inside it (xl:px-12)
-const COLUMN_PX = 1280
+// The center column (max-w-3xl). The left padding of the header menu inside it is 48px (md:px-12)
+const COLUMN_PX = 768
 // The header menus stop at the same points as the content below them (the p-6 of the page content)
 const HEADER_SIDE_BUFFER_PX = 24
 const HEADER_LOGO_INSET_PX = HEADER_SIDE_BUFFER_PX + 48
@@ -71,7 +72,7 @@ export const PlainHeader = () => {
 
   return (
     <header className="bg-fuusio-darkblue/85 text-fuusio-beige sticky top-0 z-50 w-full backdrop-blur-md">
-      <div className="mx-auto w-full max-w-7xl">
+      <div className="mx-auto w-full max-w-3xl">
         <HeaderMenus navigation={navigation} />
       </div>
     </header>
@@ -99,7 +100,7 @@ export const SiteHeader = () => {
   const [shown, setShown] = useState(false)
   const [phase, setPhase] = useState<LogoPhase>('away')
   // Width of the window without the scrollbar, which is what the page is laid out in
-  const [viewportWidth, setViewportWidth] = useState(1655)
+  const [viewportWidth, setViewportWidth] = useState(1143)
 
   useEffect(() => {
     const slot = slotRef.current
@@ -258,7 +259,7 @@ export const SiteHeader = () => {
             className={`text-fuusio-beige ${
               // The docked background stops at the same points as the menu lines: 3rem is the
               // buffer (px-6) on both sides
-              docked ? 'w-[calc(100%-3rem)] max-w-[calc(80rem-3rem)]' : 'w-full max-w-7xl'
+              docked ? 'w-[calc(100%-3rem)] max-w-[calc(48rem-3rem)]' : 'w-full max-w-3xl'
             } ${
               docked
                 ? `bg-fuusio-darkblue/90 pointer-events-auto shadow-lg backdrop-blur-md transition-transform duration-300 ease-out motion-reduce:transition-none ${
@@ -268,7 +269,7 @@ export const SiteHeader = () => {
             } ${
               // On wide screens the floating logo stands in for the header's logo while it is
               // away from the header
-              docked && phase !== 'atHeader' ? 'min-[1655px]:[&_.brand-logo]:invisible' : ''
+              docked && phase !== 'atHeader' ? 'min-[1143px]:[&_.brand-logo]:invisible' : ''
             }`}
           >
             <HeaderMenus navigation={navigation} buffer={!docked} />
@@ -280,7 +281,7 @@ export const SiteHeader = () => {
           top of the window. Above the docked header (z-50), so the logo is not hidden behind it
           while it flies to and from the header. */}
       <div
-        className="pointer-events-none fixed z-60 hidden min-[1655px]:block"
+        className="pointer-events-none fixed z-60 hidden min-[1143px]:block"
         style={{ left: restLeft, top: REST_TOP_PX, width: LOGO_PX }}
       >
         <button
