@@ -7,7 +7,8 @@ interface PageBannerProps {
 }
 
 // The banner is expected to have a transparent background: it lies over the page background.
-// It is as wide as the center column and keeps its own height, so it is never cropped.
+// It is as wide as the center column minus its sideways padding, and keeps its own height, so it is
+// never cropped.
 export const PageBanner = ({ page }: PageBannerProps) => {
   const image = page.bannerImage
 
@@ -16,15 +17,18 @@ export const PageBanner = ({ page }: PageBannerProps) => {
   }
 
   return (
-    <Image
-      priority
-      src={image.url}
-      alt={image.alt || page.title}
-      width={image.width}
-      height={image.height}
-      unoptimized
-      sizes="(max-width: 1280px) 100vw, 1280px"
-      className="h-auto w-full"
-    />
+    // px-6 is the sideways padding of the page content (its p-6) and of the header menu
+    <div className="px-6">
+      <Image
+        priority
+        src={image.url}
+        alt={image.alt || page.title}
+        width={image.width}
+        height={image.height}
+        unoptimized
+        sizes="(max-width: 768px) 100vw, 768px"
+        className="h-auto w-full"
+      />
+    </div>
   )
 }
