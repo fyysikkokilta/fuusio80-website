@@ -7,8 +7,13 @@ interface TeamProps {
   block: TeamBlockType
 }
 
+// A card is at least 11rem wide, so names and titles have room, whatever the screen. The grid puts
+// as many columns on a row as fit and stretches them evenly: three in the 768px center column, and
+// one on a phone. (Columns chosen by screen width do not work: the column stops growing at 768px.)
+// A card is at most 16rem wide and sits centered in its column, so on a phone, where there is only
+// one column, there is empty space on both sides.
 export const Team = ({ block }: TeamProps) => (
-  <ul className="my-6 grid list-none! grid-cols-2 gap-4 pl-0! sm:grid-cols-3 lg:grid-cols-4">
+  <ul className="my-6 grid list-none! grid-cols-[repeat(auto-fill,minmax(min(100%,11rem),1fr))] justify-items-center gap-4 pl-0! *:w-full *:max-w-64">
     {block.members?.map(({ id, name, role, email, telegram, image }) => {
       const photo = typeof image === 'object' ? image : null
       const handle = telegram?.replace(/^@/, '')
@@ -40,8 +45,10 @@ export const Team = ({ block }: TeamProps) => (
             )}
           </div>
           <div className="p-3">
-            <div className="font-bold">{name}</div>
-            {role && <div className="text-fuusio-beige/70 text-sm">{role}</div>}
+            <div className="font-bold wrap-break-word hyphens-auto">{name}</div>
+            {role && (
+              <div className="text-fuusio-beige/70 text-sm wrap-anywhere hyphens-auto">{role}</div>
+            )}
             <div className="mt-2 flex flex-col gap-1 text-sm">
               {email && (
                 <a href={`mailto:${email}`} className="inline-flex items-center gap-2 break-all">
