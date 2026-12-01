@@ -45,7 +45,7 @@ export const Partners = ({ partnerData }: PartnersProps) => {
   const partners = partnerData.partners ?? []
 
   return (
-    <section className="border-fuusio-gold/50 bg-fuusio-darkblue text-fuusio-beige w-full border-t py-10">
+    <section className="border-fuusio-gold/50 bg-fuusio-darkblue text-fuusio-beige w-full border-t pt-10 pb-6">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <h2 className="font-display mb-10 text-center text-2xl wrap-anywhere hyphens-auto sm:text-3xl">
           {partnerData.title}

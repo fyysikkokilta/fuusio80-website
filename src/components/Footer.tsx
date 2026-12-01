@@ -15,7 +15,7 @@ export const Footer = async ({ footer, locale }: FooterProps) => {
   const t = await getTranslations()
 
   return (
-    <footer className="border-fuusio-gold/50 bg-fuusio-darkblue w-full border-t py-12">
+    <footer className="bg-fuusio-darkblue w-full pt-6 pb-8">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="text-center">
           <div className="prose-p:text-fuusio-beige">
